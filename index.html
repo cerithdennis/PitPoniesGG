@@ -229,6 +229,23 @@ nav a:hover{background-size:100% 3px}
 .mfacts dt{color:#a8a698;text-transform:uppercase;letter-spacing:.08em;font-size:14px}.mfacts dd{margin:0;font-weight:700;text-align:right}
 .mhl{margin:14px 0 0;padding-left:18px;text-align:left;color:#d4d1c2}
 .mnote{color:#a8a698;font-size:16px}
+/* ===== v3: smaller TBA, committee cards, video effect ===== */
+.cd .tba{font-size:16px;letter-spacing:.28em;padding:6px 14px;font-weight:800}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4) 100%);animation:scan 8s linear infinite;mix-blend-mode:multiply}
+@keyframes scan{to{background-position:0 60px,0 0}}
+.hero .slide{z-index:1}.hero .dots{z-index:3}
+.slide.on::before{content:"";position:absolute;left:0;right:0;height:140px;top:-140px;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,214,10,.10),transparent);animation:sweep 7s linear 1.5s infinite}
+@keyframes sweep{to{transform:translateY(780px)}}
+.go .slide.on h1{animation:hUp .7s cubic-bezier(.2,.8,.2,1) .18s both,glitch 7s steps(1) 3.5s infinite}
+@keyframes glitch{0%,91%,100%{text-shadow:none}92%{text-shadow:4px 0 rgba(255,214,10,.9),-4px 0 rgba(255,255,255,.55)}94%{text-shadow:-4px 0 rgba(255,214,10,.9),4px 0 rgba(255,255,255,.55)}96%{text-shadow:2px 0 rgba(255,214,10,.8)}}
+.slide .big{filter:drop-shadow(0 0 30px rgba(255,214,10,.25))}
+.staff .card{position:relative;overflow:hidden;padding:30px 20px 24px;background:linear-gradient(165deg,var(--surface),var(--bg))}
+.staff .card::before{content:"";position:absolute;left:50%;top:-60px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.28),transparent 70%);pointer-events:none}
+.staff .av{position:relative;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--y);transition:transform .3s,background .2s,color .2s}
+.staff .card:hover .av,.staff .card:focus-visible .av{background:var(--y);color:#0a0a0a;transform:scale(1.07) rotate(-5deg)}
+.staff .card p{display:inline-block;background:#0a0a0a;color:var(--y);padding:2px 14px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:14px;margin-top:4px}
+.staff h3{font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere}
+.vp{display:block;margin-top:14px;color:var(--yt);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.hero::before,.embers{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -293,9 +310,9 @@ nav a:hover{background-size:100% 3px}
 
 <section id="committee" class="staff"><h2>Committee</h2><p class="sub">The people who run Pit Ponies.</p>
 <div class="grid">
-<div class="card"><div class="av">C</div><h3>CerithDennis</h3><p>Committee</p></div>
-<div class="card"><div class="av">I</div><h3>Itsannaactually</h3><p>Committee</p></div>
-<div class="card"><div class="av">J</div><h3>Jam</h3><p>Committee</p></div>
+<div class="card"><div class="av">C</div><h3>CerithDennis</h3><p>Committee</p><span class="vp">View profile →</span></div>
+<div class="card"><div class="av">I</div><h3>Itsannaactually</h3><p>Committee</p><span class="vp">View profile →</span></div>
+<div class="card"><div class="av">J</div><h3>Jam</h3><p>Committee</p><span class="vp">View profile →</span></div>
 </div></section>
 
 <section id="partners"><h2>Partners</h2><p class="sub">The people who back us.</p>
