@@ -310,9 +310,9 @@ nav a:hover{background-size:100% 3px}
 
 <section id="committee" class="staff"><h2>Committee</h2><p class="sub">The people who run Pit Ponies.</p>
 <div class="grid">
-<div class="card"><div class="av">C</div><h3>CerithDennis</h3><p>Committee</p><span class="vp">View profile →</span></div>
-<div class="card"><div class="av">I</div><h3>Itsannaactually</h3><p>Committee</p><span class="vp">View profile →</span></div>
-<div class="card"><div class="av">J</div><h3>Jam</h3><p>Committee</p><span class="vp">View profile →</span></div>
+<div class="card"><div class="av">I</div><h3>Itsannaactually</h3><p>Chairperson</p><span class="vp">View profile →</span></div>
+<div class="card"><div class="av">C</div><h3>CerithDennis</h3><p>Secretary</p><span class="vp">View profile →</span></div>
+<div class="card"><div class="av">J</div><h3>Jam</h3><p>Treasurer</p><span class="vp">View profile →</span></div>
 </div></section>
 
 <section id="partners"><h2>Partners</h2><p class="sub">The people who back us.</p>
@@ -638,9 +638,9 @@ document.querySelectorAll('#teams .card').forEach(function(card){
 });
 
 (function(){var cards=document.querySelectorAll('#committee .card'),mates=[];
- [].forEach.call(cards,function(c){mates.push([c.querySelector('h3').textContent,'Committee'])});
- [].forEach.call(cards,function(c){var nm=c.querySelector('h3').textContent;c.tabIndex=0;c.setAttribute('role','button');
-  c.onclick=function(){showP(nm,'Committee','Committee',mates)};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showP(nm,'Committee','Committee',mates)}}})})();
+ [].forEach.call(cards,function(c){mates.push([c.querySelector('h3').textContent,c.querySelector('p').textContent])});
+ [].forEach.call(cards,function(c){var nm=c.querySelector('h3').textContent,rl=c.querySelector('p').textContent;c.tabIndex=0;c.setAttribute('role','button');
+  c.onclick=function(){showP(nm,'Committee',rl,mates)};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showP(nm,'Committee',rl,mates)}}})})();
 mod.onclick=function(e){if(e.target===mod||e.target.className==='mx')mod.classList.remove('on')};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')mod.classList.remove('on')});
 
