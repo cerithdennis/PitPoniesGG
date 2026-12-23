@@ -246,6 +246,7 @@ nav a:hover{background-size:100% 3px}
 .staff .card p{display:inline-block;background:#0a0a0a;color:var(--y);padding:2px 14px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:14px;margin-top:4px}
 .staff h3{font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere}
 .vp{display:block;margin-top:14px;color:var(--yt);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.mbox .big .pk{position:relative;display:grid;place-items:center;width:100%;height:100%}.mbox .big .pk img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;opacity:.3;border-radius:0}.mbox .big .pk b{position:relative;font-size:19px;line-height:1;text-transform:uppercase;text-align:center;padding:0 6px;color:var(--y);text-shadow:0 2px 6px #000}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.hero::before,.embers{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -618,7 +619,8 @@ var mod=document.createElement('div');mod.className='mod';mod.innerHTML='<div cl
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function showP(name,game,role,mates){
  var d=PR[name.toLowerCase()]||{};
- var big=d.photo?'<img src="'+esc(d.photo)+'" alt="">':esc(name.slice(0,2).toUpperCase());
+ var pk=d.facts&&d.facts[0]?d.facts[0][1]:'';
+ var big=d.photo?'<img src="'+esc(d.photo)+'" alt="">':(pk?'<span class="pk">'+(LG[game]?'<img src="'+LG[game]+'" alt="">':'')+'<b>'+esc(pk)+'</b></span>':esc(name.slice(0,2).toUpperCase()));
  var h='<div class="big">'+big+'</div><h3>'+esc(name)+'</h3><div class="mg">'+IC(game)+esc(game)+'</div><span class="mrole">'+esc(role)+'</span>';
  h+=gStats(game);
  if(d.facts&&d.facts.length)h+='<dl class="mfacts">'+d.facts.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl>';
