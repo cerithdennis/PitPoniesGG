@@ -607,7 +607,10 @@ var NEXT_SEASON={name:'WEL 13',start:null};
    document.getElementById('c-d').textContent=Math.floor(s/86400);document.getElementById('c-h').textContent=p(Math.floor(s%86400/3600));document.getElementById('c-m').textContent=p(Math.floor(s%3600/60));document.getElementById('c-s').textContent=p(s%60)};
   tick();setInterval(tick,1000)}
 })();
-var PR={};
+var PR={ /* placeholder fun facts until real player info arrives */
+ljph:{facts:[['Main agent','Jett']]},kyca:{facts:[['Main agent','Sage']]},cece:{facts:[['Main agent','Reyna']]},duke:{facts:[['Main agent','Omen']]},lindorm:{facts:[['Main agent','Sova']]},lugia:{facts:[['Main agent','Killjoy']]},takaa:{facts:[['Favourite agent','Brimstone']]},
+axdux:{facts:[['Car','Octane']]},baldy:{facts:[['Car','Fennec']]},raphiolly:{facts:[['Car','Dominus']]},
+jukes:{facts:[['Favourite piece','Knight \u265E']]},itman:{facts:[['Favourite player','Mbapp\u00E9']]}};
 function gStats(game){var g=null;G.forEach(function(x){if(x.k===game)g=x});if(!g)return '';
  var ti=0,se=0,l='';g.s.forEach(function(r){if(r[2]!=='p')se++;if(r[2]==='w')ti++;if(r[0]===12)l=r[1]});
  return '<div class="mpl">Pit Ponies in '+esc(game)+'</div><div class="pst"><div><b>'+ti+'</b><span>Team titles</span></div><div><b>'+se+'</b><span>Seasons</span></div><div><b>'+(ti&&/winners/i.test(l)?'🏆':'–')+'</b><span>WEL 12: '+esc(l||'n/a')+'</span></div></div>';}
