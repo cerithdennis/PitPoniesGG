@@ -341,14 +341,14 @@ details.arch{margin-top:6px}
 <section id="partners"><h2>Partners</h2><p class="sub">The people who back us.</p>
 <div class="partners"><div class="partner">Welsh Esports League</div><a class="partner" href="https://discord.gg/QSBdjRngD8">Your logo here. Partner with us</a></div></section>
 
-<section id="trials"><div class="kicker2">Trials</div><h2>Join Pit Ponies</h2><p class="sub">Pick your game, tell us a bit about you, then send it to us on Discord or Instagram.</p>
-<div class="tr2"><div><ol class="stp"><li><div><b>Tell us who you are</b><span>Gamer tag, game and rank or experience.</span></div></li><li><div><b>Copy your application</b><span>One tap copies it, ready to paste.</span></div></li><li><div><b>Send it to the herd</b><span>Paste it in our Discord or DM us on Instagram and we will get back to you.</span></div></li></ol>
+<section id="trials"><div class="kicker2">Trials</div><h2>Join Pit Ponies</h2><p class="sub">Pick your game, tell us a bit about you, then hit submit and we will get back to you.</p>
+<div class="tr2"><div><ol class="stp"><li><div><b>Tell us who you are</b><span>Gamer tag, game and rank or experience.</span></div></li><li><div><b>Submit your application</b><span>One tap sends it straight to the committee.</span></div></li><li><div><b>We get back to you</b><span>We will message you on Discord, so make sure your name is right.</span></div></li></ol>
 <div class="gch" role="group" aria-label="Pick a game"><button type="button" data-g="Valorant">Valorant</button><button type="button" data-g="Rocket League">Rocket League</button><button type="button" data-g="Chess">Chess</button><button type="button" data-g="EA FC">EA FC</button><button type="button" data-g="Counter-Strike">Counter-Strike</button><button type="button" data-g="Not sure yet">Not sure yet</button></div></div>
 <div class="frm"><label for="t-tag">Gamer tag<input id="t-tag" type="text" autocomplete="off" placeholder="Your in-game name"></label>
 <div class="frow"><label for="t-game">Game<select id="t-game"><option value="">Choose a game</option><option>Valorant</option><option>Rocket League</option><option>Chess</option><option>EA FC</option><option>Counter-Strike</option><option>Not sure yet</option></select></label><label for="t-rank">Rank or experience<input id="t-rank" type="text" autocomplete="off" placeholder="Rank, level or past teams"></label></div>
 <label for="t-disc">Discord name<input id="t-disc" type="text" autocomplete="off" placeholder="So we can message you back"></label>
 <label for="t-about">About you<textarea id="t-about" placeholder="Roles you play, when you are free, why Pit Ponies"></textarea></label>
-<div class="fbt"><button class="btn" type="button" id="t-copy">Copy application</button><a class="btn alt" href="https://discord.gg/QSBdjRngD8">Open Discord</a><a class="btn alt" href="https://www.instagram.com/pitponies_gg/">Instagram</a></div>
+<div class="fbt"><button class="btn" type="button" id="t-copy">Submit application</button><a class="btn alt" href="https://discord.gg/QSBdjRngD8">Open Discord</a><a class="btn alt" href="https://www.instagram.com/pitponies_gg/">Instagram</a></div>
 <div class="fmsg" id="t-msg" role="status"></div><textarea id="app-out" readonly hidden rows="7" aria-label="Your application text"></textarea></div></div></section>
 <div class="join" id="join"><section><h2>Ride with the herd</h2><p>Want to play, sponsor or support Pit Ponies? Get in touch on socials.</p>
 <a class="btn" href="https://www.instagram.com/pitponies_gg/">Instagram</a><a class="btn" href="https://x.com/PitPoniesGG_">X</a><a class="btn" href="https://discord.gg/QSBdjRngD8">Discord</a></section></div>
@@ -735,9 +735,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')mod.classLis
  cp.onclick=function(){
   if(!tag.value.trim()||!gm.value){say('Add your gamer tag and pick a game first.',true);return}
   var t='Pit Ponies application\nGamer tag: '+tag.value.trim()+'\nGame: '+gm.value+'\nRank or experience: '+(rk.value.trim()||'Not given')+'\nDiscord: '+(dc.value.trim()||'Not given')+'\nAbout me: '+(ab.value.trim()||'Not given');
-  out.value=t;out.hidden=false;
-  function manual(){out.focus();out.select();say('Copy the text below and send it to us on Discord or Instagram.',false)}
-  try{navigator.clipboard.writeText(t).then(function(){say('Copied. Paste it in our Discord or send it on Instagram.',false)},manual)}catch(e){manual()}
+  function manual(){out.value=t;out.hidden=false;out.focus();out.select();say('Could not send it. Copy the text below and send it to us on Discord or Instagram instead.',true)}
+  cp.disabled=true;say('Sending...',false);
+  try{fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'bfd3aea1-1c45-46b0-8c75-4c4ff582fcbb',subject:'Pit Ponies application: '+tag.value.trim()+' ('+gm.value+')',from_name:'Pit Ponies website',name:tag.value.trim(),game:gm.value,rank:rk.value.trim()||'Not given',discord:dc.value.trim()||'Not given',about:ab.value.trim()||'Not given',message:t})}).then(function(r){return r.json()}).then(function(j){cp.disabled=false;if(j&&j.success){out.hidden=true;tag.value=rk.value=dc.value=ab.value='';gm.value='';sync();say('Application sent. Thanks, we will be in touch on Discord.',false)}else manual()}).catch(function(){cp.disabled=false;manual()})}catch(e){cp.disabled=false;manual()}
  };
 })();
 </script>
