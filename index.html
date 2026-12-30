@@ -630,7 +630,7 @@ function showP(name,game,role,mates){
  if(d.highlights&&d.highlights.length)h+='<ul class="mhl">'+d.highlights.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
  if(!d.bio&&!d.facts&&!d.photo)h+='<p class="mbio mnote">Photo and bio coming soon.</p>';
  if(d.links&&d.links.length)h+='<div class="mlinks">'+d.links.map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'}).join('')+'</div>';
- if(mates.length>1)h+='<div class="mteam"><small>'+esc(game==='Committee'?'Committee':game+' roster')+'</small><div class="chips">'+mates.map(function(m){return '<button data-n="'+esc(m[0])+'" data-r="'+esc(m[1])+'"'+(m[0]===name?' class="cur"':'')+'>'+esc(m[0])+'</button>'}).join('')+'</div></div>';
+ if(0&&mates.length>1)h+='<div class="mteam"><small>'+esc(game==='Committee'?'Committee':game+' roster')+'</small><div class="chips">'+mates.map(function(m){return '<button data-n="'+esc(m[0])+'" data-r="'+esc(m[1])+'"'+(m[0]===name?' class="cur"':'')+'>'+esc(m[0])+'</button>'}).join('')+'</div></div>';
  var mc=document.getElementById('mc');mc.innerHTML=h;
  [].forEach.call(mc.querySelectorAll('.chips button'),function(b){b.onclick=function(){showP(b.dataset.n,game,b.dataset.r,mates)}});
  mod.classList.add('on');
