@@ -585,7 +585,7 @@ G.forEach(function(g){
   if(r[2]==='f'){f++}
   rows+='<div class="sr '+(r[2]==='p'?'p':'')+'"><div class="wl">WEL '+r[0]+'</div><div><span class="badge '+r[2]+'">'+r[1]+'</span></div><div class="n">'+r[3]+'</div><a href="'+r[4]+'">View on hub</a></div>';
  });
- gm+='<details class="gm"'+(g.k==='EA FC'?' open':'')+'><summary>'+IC(g.k)+g.k+'<small>'+gn+(gn===1?' season':' seasons')+(gt?' \u00B7 '+gt+(gt===1?' title':' titles'):'')+'</small></summary>'+rows+'</details>';
+ gm+='<details class="gm"><summary>'+IC(g.k)+g.k+'<small>'+gn+(gn===1?' season':' seasons')+(gt?' \u00B7 '+gt+(gt===1?' title':' titles'):'')+'</small></summary>'+rows+'</details>';
 });
 document.getElementById('cab').innerHTML='<div class="stat"><b>'+t+'</b><span>Titles</span></div><div class="stat"><b>'+f+'</b><span>Finals reached</span></div><div class="stat"><b>'+n+'</b><span>Seasons played</span></div>';
 document.getElementById('shelf').innerHTML=sh;
